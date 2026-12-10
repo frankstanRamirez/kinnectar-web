@@ -1,9 +1,12 @@
 // ============================================================
 // LISTA DE ESPERA
-// Pega aquí el endpoint de Formspree (https://formspree.io → New form)
-// Ejemplo: "https://formspree.io/f/abcdwxyz"
+// Igual que la web de HorizonCors: FormSubmit (gratis, sin backend).
+// Los correos llegan a este Gmail. La PRIMERA vez que alguien se
+// registre, FormSubmit manda un correo de "Activate form" a esa
+// bandeja: hay que darle clic una sola vez para activarlo.
 // ============================================================
-const FORM_ENDPOINT = "";
+const CONTACT_EMAIL = "horizontecors@gmail.com";
+const FORM_ENDPOINT = `https://formsubmit.co/ajax/${CONTACT_EMAIL}`;
 
 document.querySelectorAll("[data-wl]").forEach((form) => {
   const msg = form.nextElementSibling;
@@ -13,12 +16,6 @@ document.querySelectorAll("[data-wl]").forEach((form) => {
     const email = form.email.value.trim();
     if (!email) return;
 
-    if (!FORM_ENDPOINT) {
-      msg.textContent = "(Modo prueba) El formulario todavía no está conectado.";
-      msg.className = "fine err";
-      return;
-    }
-
     btn.disabled = true;
     const original = btn.textContent;
     btn.textContent = "Enviando…";
@@ -26,9 +23,16 @@ document.querySelectorAll("[data-wl]").forEach((form) => {
       const res = await fetch(FORM_ENDPOINT, {
         method: "POST",
         headers: { Accept: "application/json", "Content-Type": "application/json" },
-        body: JSON.stringify({ email, origen: "web-kinnectar" }),
+        body: JSON.stringify({
+          _subject: "Kinnectar: nueva familia en la lista de espera",
+          _template: "table",
+          _captcha: "false",
+          Correo: email,
+          Origen: "Web de Kinnectar",
+        }),
       });
-      if (!res.ok) throw new Error(res.status);
+      const data = await res.json().catch(() => ({}));
+      if (!res.ok || String(data.success) === "false") throw new Error(data.message || res.status);
       form.reset();
       msg.textContent = "¡Listo! Te avisaremos cuando Kinnectar esté disponible.";
       msg.className = "fine ok";
