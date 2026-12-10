@@ -19,6 +19,8 @@ document.querySelectorAll("[data-wl]").forEach((form) => {
     btn.disabled = true;
     const original = btn.textContent;
     btn.textContent = "Enviando…";
+    msg.textContent = "Puede tardar unos segundos, no cierres la página.";
+    msg.className = "fine";
     try {
       const res = await fetch(FORM_ENDPOINT, {
         method: "POST",
