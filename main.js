@@ -1,12 +1,10 @@
 // ============================================================
-// LISTA DE ESPERA
-// Igual que la web de HorizonCors: FormSubmit (gratis, sin backend).
-// Los correos llegan a este Gmail. La PRIMERA vez que alguien se
-// registre, FormSubmit manda un correo de "Activate form" a esa
-// bandeja: hay que darle clic una sola vez para activarlo.
+// LISTA DE ESPERA — Web3Forms (gratis, rápido, sin backend)
+// Los registros llegan al correo con el que se creó la clave
+// (horizontecors@gmail.com). Clave: https://web3forms.com
 // ============================================================
-const CONTACT_EMAIL = "horizontecors@gmail.com";
-const FORM_ENDPOINT = `https://formsubmit.co/ajax/${CONTACT_EMAIL}`;
+const WEB3FORMS_KEY = "ea94dd9a-6307-4a17-bfe6-59e7d8d681b1";
+const FORM_ENDPOINT = "https://api.web3forms.com/submit";
 
 document.querySelectorAll("[data-wl]").forEach((form) => {
   const msg = form.nextElementSibling;
@@ -19,22 +17,22 @@ document.querySelectorAll("[data-wl]").forEach((form) => {
     btn.disabled = true;
     const original = btn.textContent;
     btn.textContent = "Enviando…";
-    msg.textContent = "Puede tardar unos segundos, no cierres la página.";
+    msg.textContent = "";
     msg.className = "fine";
     try {
       const res = await fetch(FORM_ENDPOINT, {
         method: "POST",
         headers: { Accept: "application/json", "Content-Type": "application/json" },
         body: JSON.stringify({
-          _subject: "Kinnectar: nueva familia en la lista de espera",
-          _template: "table",
-          _captcha: "false",
+          access_key: WEB3FORMS_KEY,
+          subject: "Kinnectar: nueva familia en la lista de espera",
+          from_name: "Web de Kinnectar",
+          email,
           Correo: email,
-          Origen: "Web de Kinnectar",
         }),
       });
       const data = await res.json().catch(() => ({}));
-      if (!res.ok || String(data.success) === "false") throw new Error(data.message || res.status);
+      if (!res.ok || data.success === false) throw new Error(data.message || res.status);
       form.reset();
       msg.textContent = "¡Listo! Te avisaremos cuando Kinnectar esté disponible.";
       msg.className = "fine ok";
