@@ -10,6 +10,3 @@ Abrir `index.html` en el navegador.
 2. **Legal:** completar los `[corchetes]` en `privacidad.html` y `terminos.html` (correo de contacto, fecha, proveedores) y revisarlos con un abogado.
 3. **Dominio:** comprar el dominio (ej. kinnectar.com / kinnectar.app) y conectarlo en Vercel.
 4. Cuando salga la app: cambiar "Muy pronto" y el formulario por el botón de Google Play.
-
-## Publicar (Vercel)
-Crear repo en GitHub → importarlo en Vercel (Framework: Other) → conectar dominio.
