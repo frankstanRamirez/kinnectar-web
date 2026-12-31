@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Eliminar tu cuenta · Kinnectar</title>
+<meta name="description" content="Cómo pedir que eliminemos tu cuenta de Kinnectar y los datos de tus hijos.">
+<link rel="icon" href="assets/logo-kinnectar.png">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header class="nav"><div class="wrap"><div class="nav-in"><a href="index.html" class="brand"><img src="assets/logo-kinnectar.png" alt=""><span>Kinnectar</span></a><a href="index.html#lista" class="btn btn-sm" style="margin-left:auto;display:inline-flex">Unirme a la lista</a></div></div></header>
+
+<main class="legal"><div class="wrap narrow">
+<h1>Eliminar tu cuenta de Kinnectar</h1>
+<p class="upd">Última actualización: 31 de diciembre de 2026</p>
+
+<p>Kinnectar es una app de HorizonCors. Si eres la madre, el padre o el tutor que creó la cuenta, puedes pedir que eliminemos tu cuenta y todos los datos de tus hijos cuando quieras, aunque ya no tengas la app instalada.</p>
+
+<h2>Opción 1: desde la app</h2>
+<ol class="del-steps">
+<li>Abre Kinnectar e inicia sesión con tu cuenta de mamá o papá.</li>
+<li>En «Tu familia», toca el engranaje de arriba a la derecha para abrir <strong>Ajustes</strong>.</li>
+<li>Toca <strong>Eliminar mi cuenta</strong> y confirma. Se abrirá tu correo con la solicitud ya escrita; solo envíala.</li>
+</ol>
+
+<h2>Opción 2: desde esta página</h2>
+<p>Escribe el correo con el que creaste tu cuenta de Kinnectar y envía la solicitud. También puedes escribirnos directamente a <a href="mailto:horizontecors@gmail.com?subject=Solicitud%20para%20eliminar%20mi%20cuenta%20de%20Kinnectar">horizontecors@gmail.com</a>.</p>
+
+<form class="del-form" id="delete-form" novalidate>
+  <label for="del-email">Correo de tu cuenta de Kinnectar</label>
+  <input id="del-email" name="email" type="email" autocomplete="email" placeholder="nombre@gmail.com" required>
+
+  <label for="del-name">Tu nombre <span class="opt">(opcional)</span></label>
+  <input id="del-name" name="name" type="text" autocomplete="name" placeholder="Como aparece en la app">
+
+  <label for="del-reason">¿Por qué te vas? <span class="opt">(opcional)</span></label>
+  <textarea id="del-reason" name="reason" rows="3" placeholder="Nos ayuda a mejorar"></textarea>
+
+  <label class="check"><input type="checkbox" name="confirm" required> Entiendo que se borrarán mi cuenta y los datos de mis hijos, y que esto no se puede deshacer.</label>
+
+  <input type="checkbox" name="botcheck" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
+
+  <button type="submit" class="btn">Pedir eliminación de mi cuenta</button>
+  <p class="fine" id="del-msg" role="status" aria-live="polite"></p>
+</form>
+
+<h2>Qué pasa después</h2>
+<p>Para proteger tu cuenta, antes de borrar podemos pedirte que confirmes desde el mismo correo que la solicitud es tuya. Eliminamos la cuenta y sus datos en un plazo máximo de <strong>30 días</strong> y te avisamos por correo cuando esté hecho.</p>
+
+<h2>Qué datos se eliminan</h2>
+<ul>
+<li>Tu cuenta: nombre, correo, contraseña o el vínculo con tu cuenta de Google.</li>
+<li>Los perfiles de tus hijos: nombre y edad.</li>
+<li>Los celulares vinculados y sus reglas: apps y sitios bloqueados y horarios de estudio y de sueño.</li>
+<li>Misiones, fotos de evidencia, peticiones de tiempo, premios y saldo de Coins.</li>
+<li>La información de uso y de conexión de los celulares vinculados.</li>
+</ul>
+
+<h2>Qué conservamos</h2>
+<p>Solo lo que la ley nos obligue a conservar, y únicamente por el tiempo que la ley lo exija. Las copias de seguridad se borran de forma automática en su ciclo normal, dentro del mismo plazo.</p>
+
+<h2>Si solo quieres borrar a un hijo</h2>
+<p>No hace falta eliminar tu cuenta: en «Tu familia», toca el ícono de la papelera en la tarjeta de tu hijo para eliminar su perfil junto con sus datos.</p>
+
+<p>Más detalles en nuestra <a href="privacidad.html">Política de privacidad</a>.</p>
+</div></main>
+
+<footer class="foot"><div class="wrap foot-in"><a href="index.html" class="brand"><img src="assets/logo-kinnectar.png" alt=""><span>Kinnectar</span></a><nav><a href="privacidad.html">Privacidad</a><a href="terminos.html">Términos</a><a href="eliminar-cuenta.html">Eliminar cuenta</a></nav><p>© 2026 Kinnectar · Un producto de <a href="https://horizoncors.com" target="_blank" rel="noopener">HorizonCors</a></p></div></footer>
+
+<script>
+// Solicitud de eliminación: llega por Web3Forms a horizontecors@gmail.com (misma clave que la lista de espera)
+(function () {
+  var form = document.getElementById("delete-form");
+  var msg = document.getElementById("del-msg");
+  form.addEventListener("submit", async function (e) {
+    e.preventDefault();
+    var email = form.email.value.trim();
+    msg.className = "fine err";
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) { msg.textContent = "Escribe un correo válido."; form.email.focus(); return; }
+    if (!form.confirm.checked) { msg.textContent = "Marca la casilla para confirmar."; return; }
+    if (form.botcheck.checked) return;
+
+    var btn = form.querySelector("button");
+    var original = btn.textContent;
+    btn.disabled = true;
+    btn.textContent = "Enviando…";
+    msg.className = "fine";
+    msg.textContent = "";
+    try {
+      var res = await fetch("https://api.web3forms.com/submit", {
+        method: "POST",
+        headers: { Accept: "application/json", "Content-Type": "application/json" },
+        body: JSON.stringify({
+          access_key: "ea94dd9a-6307-4a17-bfe6-59e7d8d681b1",
+          subject: "Kinnectar: SOLICITUD PARA ELIMINAR CUENTA",
+          from_name: "Web de Kinnectar",
+          email: email,
+          "Correo de la cuenta": email,
+          "Nombre": form.name.value.trim() || "(no lo escribió)",
+          "Motivo": form.reason.value.trim() || "(no lo escribió)"
+        })
+      });
+      var data = await res.json().catch(function () { return {}; });
+      if (!res.ok || data.success === false) throw new Error(data.message || res.status);
+      form.reset();
+      msg.className = "fine ok";
+      msg.textContent = "Recibimos tu solicitud. Te escribiremos a tu correo para confirmarla.";
+    } catch (err) {
+      msg.className = "fine err";
+      msg.textContent = "No se pudo enviar. Escríbenos a horizontecors@gmail.com.";
+    } finally {
+      btn.disabled = false;
+      btn.textContent = original;
+    }
+  });
+})();
+</script>
+</body>
+</html>

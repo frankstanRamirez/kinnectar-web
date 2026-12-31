@@ -252,3 +252,18 @@ h2{font-size:clamp(30px,3.6vw,44px);line-height:1.12;font-weight:800;letter-spac
 .tabbar .act{color:var(--p)}
 .all-art:before{width:460px;height:460px}
 @media (max-width:760px){ .phone{width:290px} .all-art:before{width:320px;height:320px} }
+
+/* ===== Eliminar cuenta: pasos y formulario ===== */
+.legal .del-steps{padding-left:22px}
+.del-form{margin-top:24px;background:var(--p-pale);border-radius:24px;padding:26px;display:flex;flex-direction:column;gap:6px;box-shadow:0 0 0 1px var(--line)}
+.del-form label{font-weight:700;font-size:15px;color:var(--ink);margin-top:10px}
+.del-form label .opt{font-weight:500;color:#8c85a3}
+.del-form input[type=email],.del-form input[type=text],.del-form textarea{font:500 16px M,sans-serif;color:var(--ink);background:#fff;border:0;border-radius:16px;padding:14px 16px;box-shadow:0 0 0 2px var(--line);outline:none;resize:vertical}
+.del-form input:focus,.del-form textarea:focus{box-shadow:0 0 0 2px var(--p2)}
+.del-form .check{display:flex;gap:10px;align-items:flex-start;font-weight:500;color:var(--muted);margin-top:16px}
+.del-form .check input{width:20px;height:20px;margin-top:3px;accent-color:var(--p);flex:none}
+.del-form .btn{margin-top:18px;background:var(--red);box-shadow:0 10px 24px -10px rgba(210,58,65,.6);align-self:flex-start;white-space:normal;text-align:center}
+.del-form .btn:hover{background:#b52e35}
+.del-form .btn:disabled{opacity:.7;cursor:default;transform:none}
+.del-form .hp{position:absolute;left:-9999px}
+@media (max-width:600px){.del-form{padding:20px}.del-form .btn{align-self:stretch}}
